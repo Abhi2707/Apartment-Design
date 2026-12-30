@@ -1,17 +1,36 @@
-# Apartment-Design
+# Apartment OOP Design
 
-### Feature and Files Detail 
+Object-oriented apartment model in TypeScript, with an ER diagram and a list of possible API endpoints.
 
-#### 1- Design For Simple Apartment Using OOP (TypeScript ). 
-#### 2- ER-Digram to show Relation  between table .
-#### 3- Possible End Point List Related to Aparmet Detal , List etc. 
+## What's included
 
+| File | Contents |
+|---|---|
+| `apartment.ts` | Classes for washrooms, rooms and apartments |
+| `Apartment Er -Digram.pdf` | Entity relationship diagram |
+| `Possible-End-Points.pdf` | Possible API endpoints |
+| `RoughWork.pdf` | Rough design notes |
 
-## Run apartment.ts file 
+## Class design
 
-#### There should be typescript installed in your system . 
+```text
+WashRoomSpecification
+└── RoomSpecification
+    └── Apartment
+```
 
-#### Once you will run command apartment.ts it will transpile it to Javascript , and will generate apartment.js 
+An `Apartment` takes a number, a size in square feet and a type such as `1 BHK` or `2 BHK`. The type sets the number of rooms and washrooms.
 
-#### Run node apartment.js . 
+## Getting started
 
+You need [Node.js](https://nodejs.org/) and TypeScript.
+
+```bash
+npm install -g typescript
+tsc apartment.ts
+node apartment.js
+```
+
+## Known issue
+
+The check for three-room apartments compares against `2 BHK` instead of `3 BHK`, so room counts are not set for a `3 BHK` apartment.
